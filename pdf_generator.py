@@ -285,8 +285,8 @@ def _draw_blue_ballpoint_signature(c: canvas.Canvas, cx: float, cy: float, r: fl
         iw, ih = sig_img.size
         sig_h = sig_w * (ih / iw)
         x = cx + (24.0 - 50.0) * s
-        # Anchor slightly below center so the two vertical strokes sit across Karachi/Pakistan
-        y = cy + (50.0 - 89.0) * s
+        # Center signature vertically in the middle of the stamp
+        y = cy + (50.0 - 78.0) * s
         _draw_image_fit(c, sig_img, x, y, max_w=sig_w, max_h=sig_h, align_v="bottom", align_h="left")
     except Exception:
         pass
@@ -530,13 +530,13 @@ def generate_coa_pdf(payload: Dict[str, Any]) -> tuple[bytes, str]:
         header_text_y = logo_top_y - 34.0
 
     if company_name:
-        c.setFillColor(APAG_RED)
-        c.setFont(FONT_BOLD, 7.6)
+        c.setFillColor(colors.HexColor("#374151"))
+        c.setFont(FONT_BOLD, 5.4)
         c.drawString(margin_l, header_text_y, company_name)
-        header_text_y -= 8.8
+        header_text_y -= 7.2
     if company_cert:
         c.setFillColor(APAG_MUTED)
-        c.setFont(FONT_REG, 5.4)
+        c.setFont(FONT_REG, 4.3)
         c.drawString(margin_l, header_text_y, company_cert)
 
     # ── 2. Centered Underlined Title & Brand Subtitle ────────────────────────
